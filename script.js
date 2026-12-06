@@ -290,7 +290,6 @@ renderCuteCarousel();
 // ================= BỔ SUNG: LOGIC XEM VIDEO FULL MÀN HÌNH (TRANG 4) =================
 const videoModal = document.getElementById("videoModal");
 const fullVideo = document.getElementById("fullVideo");
-const videoModalTitle = document.getElementById("videoModalTitle");
 const closeVideoBtn = document.getElementById("closeVideoBtn");
 
 document.querySelectorAll(".video-strip").forEach((strip) => {
@@ -299,7 +298,6 @@ document.querySelectorAll(".video-strip").forEach((strip) => {
     const title = strip.dataset.title || "";
 
     fullVideo.src = videoSrc;
-    videoModalTitle.textContent = title;
     videoModal.classList.add("open");
     fullVideo.play().catch(() => {});
   });
