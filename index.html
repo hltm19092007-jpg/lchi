@@ -1081,6 +1081,698 @@ body {
   cursor: pointer;
   z-index: 210;
 }
+/* ================= BỔ SUNG: MÀN KẾT BONG BÓNG & PHÁO HOA SINH NHẬT ================= */
+.bubble-finale {
+  position: absolute;
+  inset: 0;
+  z-index: 80;
+  display: none;
+  overflow: hidden;
+  user-select: none;
+}
+
+.bubble-finale.active {
+  display: block;
+}
+
+/* Nền trắng hồng sáng trong lành hiện lên dần */
+.airy-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 18% 16%, rgba(255, 255, 255, 0.98) 0%, transparent 52%),
+    radial-gradient(circle at 82% 80%, rgba(255, 210, 228, 0.85) 0%, transparent 56%),
+    linear-gradient(165deg, #ffffff 0%, #fff4f8 48%, #ffe5f0 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  opacity: 0;
+  transition: opacity 1.6s ease;
+  z-index: 1;
+}
+
+.bubble-finale.bg-ready .airy-bg {
+  opacity: 1;
+}
+
+/* Lớp trang trí vòng ánh sáng & sao lấp lánh nhẹ nhàng */
+.finale-decor-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.4s ease 0.6s;
+}
+
+.bubble-finale.bg-ready .finale-decor-layer {
+  opacity: 1;
+}
+
+.deco-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(255, 138, 174, 0.34);
+}
+
+.ring-1 {
+  width: 310px;
+  height: 310px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: slowSpinRing 36s linear infinite;
+}
+
+.ring-2 {
+  width: 210px;
+  height: 210px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-style: dotted;
+  border-color: rgba(255, 168, 198, 0.45);
+  animation: slowSpinRing 24s linear infinite reverse;
+}
+
+@keyframes slowSpinRing {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.deco-sparkle {
+  position: absolute;
+  color: #ff8fb1;
+  font-size: 15px;
+  opacity: 0.55;
+  animation: twinkleStar 2.8s ease-in-out infinite alternate;
+}
+
+.sp-1 { top: 15%; left: 10%; font-size: 14px; animation-delay: 0s; }
+.sp-2 { top: 21%; right: 11%; font-size: 16px; color: #ff6b95; animation-delay: 0.6s; }
+.sp-3 { top: 48%; left: 7%; font-size: 15px; animation-delay: 1.1s; }
+.sp-4 { top: 53%; right: 8%; font-size: 13px; animation-delay: 1.7s; }
+.sp-5 { bottom: 17%; left: 13%; font-size: 15px; color: #ff6b95; animation-delay: 0.9s; }
+.sp-6 { bottom: 15%; right: 12%; font-size: 16px; animation-delay: 1.4s; }
+
+@keyframes twinkleStar {
+  0% { transform: scale(0.85) rotate(-8deg); opacity: 0.32; }
+  100% { transform: scale(1.18) rotate(10deg); opacity: 0.82; }
+}
+
+/* Tiêu đề phía trên trang kết */
+.finale-top-header {
+  position: absolute;
+  top: 24px;
+  left: 18px;
+  right: 18px;
+  z-index: 4;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.9s ease 1.1s, transform 0.9s ease 1.1s;
+}
+
+.bubble-finale.bg-ready .finale-top-header {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.finale-top-header.hide-ui,
+.finale-wish-tracker.hide-ui {
+  opacity: 0 !important;
+  transition: opacity 0.45s ease !important;
+}
+
+.finale-mini-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--pink-accent);
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(255, 179, 198, 0.7);
+  padding: 4px 12px;
+  border-radius: 99px;
+  margin-bottom: 6px;
+}
+
+.finale-top-title {
+  font-size: 24px;
+  color: #592036;
+  line-height: 1.2;
+}
+
+.finale-top-sub {
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #8c4a62;
+}
+
+/* Lớp bong bóng trong suốt bay từ dưới lên */
+.rising-bubbles-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.soap-bubble {
+  position: absolute;
+  bottom: -90px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 28%,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(255, 240, 246, 0.45) 38%,
+    rgba(255, 182, 206, 0.28) 76%,
+    rgba(255, 255, 255, 0.78) 100%
+  );
+  box-shadow:
+    inset 0 0 12px rgba(255, 255, 255, 0.9),
+    inset -4px -5px 12px rgba(255, 138, 174, 0.25),
+    0 6px 16px rgba(255, 138, 174, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  animation: floatBubbleUp linear forwards;
+}
+
+.soap-bubble::after {
+  content: "";
+  position: absolute;
+  top: 16%;
+  left: 20%;
+  width: 24%;
+  height: 14%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+  transform: rotate(-32deg);
+}
+
+@keyframes floatBubbleUp {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.75);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.95;
+  }
+  50% {
+    transform: translateY(-48dvh) translateX(var(--sway, 14px)) scale(1);
+  }
+  100% {
+    transform: translateY(-112dvh) translateX(calc(var(--sway, 14px) * -0.7)) scale(1.06);
+    opacity: 0;
+  }
+}
+
+/* Sân khấu 5 quả bong bóng tên */
+.named-bubbles-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.name-bubble {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  background: radial-gradient(
+    circle at 30% 26%,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(255, 232, 241, 0.65) 42%,
+    rgba(255, 168, 198, 0.45) 82%,
+    rgba(255, 255, 255, 0.9) 100%
+  );
+  box-shadow:
+    inset 0 0 18px rgba(255, 255, 255, 0.95),
+    inset -6px -8px 18px rgba(255, 117, 159, 0.32),
+    0 14px 28px rgba(255, 92, 138, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #6b2740;
+  cursor: pointer;
+  pointer-events: auto;
+  opacity: 0;
+  transform: translateY(140px) scale(0.5);
+  transition:
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s ease,
+    box-shadow 0.3s ease;
+}
+
+.name-bubble::before {
+  content: "";
+  position: absolute;
+  top: 15%;
+  left: 19%;
+  width: 24px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  transform: rotate(-32deg);
+  pointer-events: none;
+}
+
+.name-bubble.entered {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  animation: gentleBob 3.4s ease-in-out infinite alternate;
+}
+
+/* Ẩn bóng gốc khi chính nó đang phình to ra giữa màn hình */
+.name-bubble.inflating-source {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.name-bubble.viewed {
+  box-shadow:
+    inset 0 0 18px rgba(255, 255, 255, 0.95),
+    inset -6px -8px 18px rgba(255, 77, 121, 0.45),
+    0 0 0 3px rgba(255, 143, 177, 0.45),
+    0 14px 28px rgba(255, 77, 121, 0.25);
+}
+
+.name-bubble.viewed::after {
+  content: "✓";
+  position: absolute;
+  bottom: 7px;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--pink-accent);
+}
+
+@keyframes gentleBob {
+  0% { transform: translateY(0px) scale(1); }
+  100% { transform: translateY(-9px) scale(1.03); }
+}
+
+.name-bubble.popped {
+  animation: bubblePopBurst 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+  pointer-events: none;
+}
+
+@keyframes bubblePopBurst {
+  0% { transform: scale(1); opacity: 1; }
+  45% { transform: scale(1.42); opacity: 0.85; }
+  100% { transform: scale(0); opacity: 0; }
+}
+
+/* Thanh theo dõi 5 lời chúc ở dưới đáy */
+.finale-wish-tracker {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(255, 179, 198, 0.7);
+  padding: 8px 18px;
+  border-radius: 99px;
+  box-shadow: 0 8px 20px rgba(255, 77, 121, 0.12);
+  opacity: 0;
+  transition: opacity 0.9s ease 1.4s;
+}
+
+.bubble-finale.bg-ready .finale-wish-tracker {
+  opacity: 1;
+}
+
+.tracker-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.tracker-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffd6e4;
+  border: 1px solid #ffb3c6;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.35s ease;
+}
+
+.tracker-dot.done {
+  background: var(--pink-accent);
+  border-color: var(--pink-accent);
+  transform: scale(1.22);
+  box-shadow: 0 0 8px rgba(255, 77, 121, 0.45);
+}
+
+.tracker-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #7d4e5d;
+}
+
+/* Lớp nền & quả bong bóng tròn phình to dần dần từ vị trí bóng bấm */
+.bubble-focus-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 240, 246, 0);
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+  z-index: 15;
+  display: none;
+  transition: background 0.75s ease, backdrop-filter 0.75s ease;
+}
+
+.bubble-focus-backdrop.open {
+  display: block;
+}
+
+.bubble-focus-backdrop.blurred {
+  background: rgba(255, 240, 246, 0.58);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Quả bong bóng hình tròn phình dần dần */
+.active-wish-bubble {
+  position: absolute;
+  border-radius: 50%;
+  padding: 15%;
+  background: radial-gradient(
+    circle at 28% 24%,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(255, 242, 247, 0.92) 55%,
+    rgba(255, 194, 214, 0.8) 100%
+  );
+  border: 2px solid #ffffff;
+  box-shadow:
+    inset 0 0 26px rgba(255, 255, 255, 0.98),
+    inset -10px -12px 28px rgba(255, 117, 159, 0.28),
+    0 24px 55px rgba(255, 77, 121, 0.26);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.active-wish-bubble::before {
+  content: "";
+  position: absolute;
+  top: 11%;
+  left: 18%;
+  width: 20%;
+  height: 8.5%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  transform: rotate(-30deg);
+  pointer-events: none;
+}
+
+/* Tên người gửi mờ dần đi trong lúc bóng đang phình to */
+.expanding-bubble-name {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+  color: #6b2740;
+  pointer-events: none;
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 0.45s ease, transform 0.65s ease;
+}
+
+.expanding-bubble-name.faded {
+  opacity: 0;
+  transform: scale(1.6);
+}
+
+/* Vùng cuộn lời chúc bên trong hình tròn */
+.wish-scroll-area {
+  width: 100%;
+  max-height: 100%;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  scrollbar-width: none;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.wish-scroll-area.visible {
+  opacity: 1;
+}
+
+.wish-scroll-area::-webkit-scrollbar {
+  display: none;
+}
+
+.wish-type-text {
+  margin: auto 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.62;
+  color: #592036;
+  white-space: pre-line;
+  word-break: break-word;
+}
+
+.wish-type-text.typing::after {
+  content: "|";
+  color: var(--pink-accent);
+  font-weight: 700;
+  margin-left: 2px;
+  animation: blinkCursor 0.7s infinite;
+}
+
+@keyframes blinkCursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.wish-tap-hint {
+  position: absolute;
+  bottom: 34px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 600;
+  color: #8c4a62;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 6px 14px;
+  border-radius: 99px;
+  box-shadow: 0 6px 18px rgba(255, 77, 121, 0.14);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+}
+
+.wish-tap-hint.visible {
+  opacity: 1;
+}
+
+/* Canvas pháo hoa sinh nhật */
+.fireworks-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 12;
+}
+
+/* Chữ chốt hạ Happy Birthday Linh Chi */
+.finale-birthday-banner {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 28px;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.82) translateY(16px);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.finale-birthday-banner.show {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.finale-ornament {
+  font-size: 26px;
+  margin-bottom: 8px;
+  animation: floatOrnament 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes floatOrnament {
+  from { transform: translateY(0); }
+  to { transform: translateY(-6px); }
+}
+
+.finale-hb-sub {
+  font-style: italic;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--pink-accent);
+  letter-spacing: 0.5px;
+  text-shadow: 0 4px 18px rgba(255, 77, 121, 0.25);
+}
+
+.finale-hb-name {
+  font-size: 50px;
+  font-weight: 900;
+  line-height: 1.08;
+  margin-top: 4px;
+  background: linear-gradient(135deg, #4a2030 0%, #c92a5b 50%, #ff4d79 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 6px 16px rgba(255, 77, 121, 0.22));
+}
+
+.finale-hb-note {
+  margin-top: 14px;
+  max-width: 280px;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #7d4e5d;
+  background: rgba(255, 255, 255, 0.78);
+  padding: 8px 16px;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 179, 198, 0.65);
+}
+/* ================= BỔ SUNG: CHIA 2 PHẦN LƯỚT NGANG Ở TRANG BẠN BÈ ================= */
+.friends-sub-bar {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--pink-soft);
+  padding: 4px 10px;
+  border-radius: 99px;
+  box-shadow: 0 4px 12px rgba(255, 77, 121, 0.1);
+}
+
+.friends-sub-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.f-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffd1e0;
+  cursor: pointer;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.f-dot.active {
+  width: 16px;
+  border-radius: 99px;
+  background: var(--pink-accent);
+}
+
+.friends-sub-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #7d4e5d;
+}
+
+.friends-sub-arrow {
+  background: none;
+  border: none;
+  color: var(--pink-accent);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 0 3px;
+  cursor: pointer;
+}
+
+.friends-sub-arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* Khung trượt ngang giữ nguyên kích thước 100% cho mỗi bảng 5 ảnh */
+.friends-slider-viewport {
+  flex: 1;
+  width: 100%;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.friends-slider-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.friends-slider-track .scatter-board {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+}
+/* ================= BỔ SUNG: NÚT QUAY LẠI Ở MÀN KẾT ================= */
+.finale-back-btn {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 25;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--pink-accent);
+  border: 1.5px solid var(--pink-soft);
+  padding: 7px 14px;
+  border-radius: 99px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(255, 77, 121, 0.15);
+  opacity: 0;
+  transition: opacity 0.8s ease 0.8s, transform 0.15s ease;
+}
+
+.bubble-finale.bg-ready .finale-back-btn {
+  opacity: 1;
+}
+
+.finale-back-btn:active {
+  transform: scale(0.95);
+}
+
+/* Đẩy tiêu đề xuống nhẹ để không chạm vào nút Quay lại */
+.finale-top-header {
+  top: 54px;
+}
+
+/* Giữ lớp bong bóng đang phình to nổi lên trên cùng khi đang đọc */
+.bubble-focus-backdrop {
+  z-index: 30;
+}
   </style>
 </head>
 
@@ -1154,42 +1846,89 @@ body {
       </div>
 
     </section>
-    <!-- ================= TRANG 2: LINH CHI & NHỮNG NGƯỜI BẠN ================= -->
+    <!-- ================= TRANG 2 (CHAPTER 01): LINH CHI & NHỮNG NGƯỜI BẠN (2 PHẦN) ================= -->
     <section class="slide collage-slide" data-slide="1">
       <header class="page-head">
         <span class="page-tag">CHAPTER 01</span>
         <h2 class="serif page-title">Linh Chi & Những người bạn 🫶</h2>
+
+        <!-- Thanh chuyển đổi 2 phần ảnh ngay trong trang -->
+        <div class="friends-sub-bar" id="friendsSubBar">
+          <button type="button" class="friends-sub-arrow" id="friendsPrevPart" aria-label="Phần trước">‹</button>
+          <div class="friends-sub-dots">
+            <span class="f-dot active" data-part="0"></span>
+            <span class="f-dot" data-part="1"></span>
+          </div>
+          <span class="friends-sub-label" id="friendsSubLabel">Phần 1 / 2 ⇄</span>
+          <button type="button" class="friends-sub-arrow" id="friendsNextPart" aria-label="Phần sau">›</button>
+        </div>
       </header>
 
-      <div class="scatter-board">
-        <figure class="polaroid f-1">
-          <span class="mini-tape"></span>
-          <img src="anh4.jpg" alt="Nhóm bạn 1" />
-          <figcaption>Linh Chi và Kiên</figcaption>
-        </figure>
+      <!-- Khung trượt ngang chứa 2 bảng ảnh -->
+      <div class="friends-slider-viewport" id="friendsViewport">
+        <div class="friends-slider-track" id="friendsTrack">
 
-        <figure class="polaroid f-2">
-          <img src="anh5.jpg" alt="Nhóm bạn 2" />
-          <figcaption>Đi đâu cũng có nhau</figcaption>
-        </figure>
+          <!-- PHẦN 1: 5 ảnh đầu -->
+          <div class="scatter-board">
+            <figure class="polaroid f-1">
+              <span class="mini-tape"></span>
+              <img src="anh4.jpg" alt="Nhóm bạn 1" />
+              <figcaption>Linh Chi và Kiên</figcaption>
+            </figure>
 
-        <figure class="polaroid f-3">
-          <span class="mini-tape"></span>
-          <img src="anh6.jpg" alt="Nhóm bạn 3" />
-          <figcaption>Lại là linh chi và Kiên</figcaption>
-        </figure>
+            <figure class="polaroid f-2">
+              <img src="anh5.jpg" alt="Nhóm bạn 2" />
+              <figcaption>Đi đâu cũng có nhau</figcaption>
+            </figure>
 
-        <figure class="polaroid f-4">
-          <img src="anh7.jpg" alt="Nhóm bạn 4" />
-          <figcaption>
-            
-          </figcaption>
-        </figure>
+            <figure class="polaroid f-3">
+              <span class="mini-tape"></span>
+              <img src="anh6.jpg" alt="Nhóm bạn 3" />
+              <figcaption>Lại là linh chi và Kiên</figcaption>
+            </figure>
 
-        <figure class="polaroid f-5">
-          <img src="anh8.jpg" alt="Nhóm bạn 5" />
-          <figcaption>2 mẹ con!</figcaption>
-        </figure>
+            <figure class="polaroid f-4">
+              <img src="anh7.jpg" alt="Nhóm bạn 4" />
+              <figcaption></figcaption>
+            </figure>
+
+            <figure class="polaroid f-5">
+              <img src="anh8.jpg" alt="Nhóm bạn 5" />
+              <figcaption>2 mẹ con!</figcaption>
+            </figure>
+          </div>
+
+          <!-- PHẦN 2: 5 ảnh tiếp theo (Đổi tên file ảnh & ghi chú tại đây) -->
+          <div class="scatter-board">
+            <figure class="polaroid f-1">
+              <span class="mini-tape"></span>
+              <img src="anh16.jpg" alt="Nhóm bạn 6" />
+              <figcaption></figcaption>
+            </figure>
+
+            <figure class="polaroid f-2">
+              <img src="anh17.jpg" alt="Nhóm bạn 7" />
+              <figcaption></figcaption>
+            </figure>
+
+            <figure class="polaroid f-3">
+              <span class="mini-tape"></span>
+              <img src="anh18.jpg" alt="Nhóm bạn 8" />
+              <figcaption></figcaption>
+            </figure>
+
+            <figure class="polaroid f-4">
+              <img src="anh19.jpg" alt="Nhóm bạn 9" />
+              <figcaption></figcaption>
+            </figure>
+
+            <figure class="polaroid f-5">
+              <img src="anh20.jpg" alt="Nhóm bạn 10" />
+              <figcaption></figcaption>
+            </figure>
+          </div>
+
+        </div>
       </div>
     </section>
     <!-- ================= TRANG 3: KHOẢNH KHẮC ĐÁNG YÊU (XẾP CHỒNG -> XOAY TRÒN 3D) ================= -->
@@ -1293,6 +2032,98 @@ body {
       </div>
 
     </section>
+<!-- ================= MÀN KẾT: BONG BÓNG LỜI CHÚC & HAPPY BIRTHDAY ================= -->
+    <div class="bubble-finale" id="bubbleFinale">
+      <!-- Nền trắng hồng sáng trong lành hiện lên dần -->
+      <div class="airy-bg" id="airyBg"></div>
+      <!-- Nút quay lại luôn hiển thị ở góc trên bên trái -->
+      <button type="button" class="finale-back-btn" id="finaleBackBtn">← Quay lại</button>
+
+      <!-- Trang trí vòng ánh sáng mờ & các ngôi sao/trái tim nhỏ lấp lánh -->
+      <div class="finale-decor-layer" id="finaleDecorLayer">
+        <div class="deco-ring ring-1"></div>
+        <div class="deco-ring ring-2"></div>
+        <span class="deco-sparkle sp-1">✦</span>
+        <span class="deco-sparkle sp-2">♡</span>
+        <span class="deco-sparkle sp-3">✿</span>
+        <span class="deco-sparkle sp-4">✦</span>
+        <span class="deco-sparkle sp-5">♡</span>
+        <span class="deco-sparkle sp-6">✦</span>
+      </div>
+
+      <!-- Tiêu đề nhẹ nhàng phía trên cho đỡ trống -->
+      <header class="finale-top-header" id="finaleTopHeader">
+        <span class="finale-mini-badge">✨ SPECIAL WISHES ✨</span>
+        <h2 class="serif finale-top-title">Hello Linh Chi 🌸</h2>
+        <p class="finale-top-sub">Bọn tớ có 1 vài điều muốn nói với cậu nhé!</p>
+      </header>
+
+      <!-- Lớp bong bóng trong suốt bay lên lúc chuyển cảnh & lơ lửng nền -->
+      <div class="rising-bubbles-layer" id="risingBubblesLayer"></div>
+
+      <!-- Canvas bắn pháo hoa & pháo giấy sinh nhật -->
+      <canvas class="fireworks-canvas" id="fireworksCanvas"></canvas>
+
+      <!-- Sân khấu 5 quả bong bóng tên: Minh, Ngân, Quý, Kiên, Huy -->
+      <div class="named-bubbles-stage" id="namedBubblesStage">
+        <button type="button" class="name-bubble" data-person="Minh"
+          data-wish="hahahahahahahahahahaha">
+          <span>Minh</span>
+        </button>
+
+        <button type="button" class="name-bubble" data-person="Ngân"
+          data-wish="Ngân sẽ chạy dl giúp mng">
+          <span>Ngân</span>
+        </button>
+
+        <button type="button" class="name-bubble" data-person="Quý"
+          data-wish="Cuộc đời này tôi chỉ cần thuốc và ath là đủ">
+          <span>Quý</span>
+        </button>
+
+        <button type="button" class="name-bubble" data-person="Kiên"
+          data-wish="ước gì ngọc anh ở đây">
+          <span>Kiên</span>
+        </button>
+
+        <button type="button" class="name-bubble" data-person="Huy"
+          data-wish="Chú voi con ở bản đôn, chưa có ngà nên còn trẻ con">
+          <span>Huy</span>
+        </button>
+      </div>
+
+      <!-- Thanh đếm tiến độ 5 lời chúc ở dưới đáy -->
+      <div class="finale-wish-tracker" id="finaleWishTracker">
+        <div class="tracker-dots" id="trackerDots">
+          <span class="tracker-dot"></span>
+          <span class="tracker-dot"></span>
+          <span class="tracker-dot"></span>
+          <span class="tracker-dot"></span>
+          <span class="tracker-dot"></span>
+        </div>
+        <span class="tracker-label" id="trackerLabel">Đã mở 0 / 5</span>
+      </div>
+
+      <!-- Lớp làm mờ xung quanh khi 1 quả bong bóng phình to dần -->
+      <div class="bubble-focus-backdrop" id="bubbleFocusBackdrop">
+        <!-- Quả bong bóng hình tròn phình dần từ vị trí bóng được bấm -->
+        <div class="active-wish-bubble" id="activeWishBubble">
+          <span class="expanding-bubble-name serif" id="expandingBubbleName"></span>
+          <div class="wish-scroll-area" id="wishScrollArea">
+            <p class="wish-type-text" id="wishTypeText"></p>
+          </div>
+        </div>
+        <span class="wish-tap-hint" id="wishTapHint">Chạm vào bóng để hiện hết lời chúc ✨</span>
+      </div>
+
+      <!-- Chữ chốt hạ Happy Birthday Linh Chi sau khi xem đủ cả 5 người -->
+      <div class="finale-birthday-banner" id="finaleBirthdayBanner">
+        <div class="finale-ornament">✨ 🎂 ✨</div>
+        <p class="serif finale-hb-sub">Happy Birthday</p>
+        <h2 class="serif finale-hb-name">Linh Chi</h2>
+        <p class="finale-hb-note">Tuổi 18 thật rực rỡ, bình an và luôn hạnh phúc nhé 🌸</p>
+      </div>
+    </div>
   </main>
 <!-- Khung xem video toàn màn hình -->
   <div class="video-modal" id="videoModal">
