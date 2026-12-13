@@ -1,5 +1,5 @@
 // Mật khẩu đúng theo yêu cầu
-const CORRECT_PASSWORD = "";
+const CORRECT_PASSWORD = "19091610060811041309";
 const magazine = document.getElementById("magazine");
 
 // Lấy các thẻ HTML để điều khiển
@@ -249,6 +249,13 @@ function clearAllSequenceTimers() {
   typingTimer = null;
 }
 
+// Di chuyển nhân vật bằng compositor thay vì left/top. Cách này ổn định hơn
+// trên iOS/Android khi nhân vật nguồn đang có animation transform riêng.
+function setRunnerPosition(x, y) {
+  activeChibiRunner.style.setProperty("--runner-x", `${Math.round(x * 100) / 100}px`);
+  activeChibiRunner.style.setProperty("--runner-y", `${Math.round(y * 100) / 100}px`);
+}
+
 function updateTrackerUI() {
   const count = viewedPeople.size;
   trackerDots.forEach((dot, i) => {
@@ -482,29 +489,30 @@ chibiChars.forEach((charEl) => {
     const person = charEl.dataset.person;
     const wish = charEl.dataset.wish || "";
     const photoSrc = (charEl.dataset.photo || "").trim();
-    const finaleRect = bubbleFinale.getBoundingClientRect();
-    const cRect = charEl.getBoundingClientRect();
-
     activeSourceChar = charEl;
     currentOpenPerson = person;
     currentFullWish = wish;
     currentHasPhoto = Boolean(photoSrc);
     isTypingWish = true;
 
-    const startLeft = cRect.left - finaleRect.left;
-    const startTop = cRect.top - finaleRect.top;
-    const charW = cRect.width;
-    const charH = cRect.height;
+    // offsetLeft/offsetTop cùng hệ toạ độ với named-bubbles-stage (inset: 0),
+    // không bị ảnh hưởng bởi nhịp nhún CSS hay visual viewport trên điện thoại.
+    const stageW = bubbleFinale.clientWidth;
+    const stageH = bubbleFinale.clientHeight;
+    const startLeft = charEl.offsetLeft;
+    const startTop = charEl.offsetTop;
+    const charW = charEl.offsetWidth || 96;
+    const charH = charEl.offsetHeight || 136;
 
     // Tọa độ chính giữa màn hình (hơi hạ nhẹ để phong bì trên đầu nằm đúng tâm)
-    const centerLeft = (finaleRect.width - charW) / 2;
-    const centerTop = (finaleRect.height - charH) / 2 + 24;
+    const centerLeft = (stageW - charW) / 2;
+    const centerTop = (stageH - charH) / 2 + 24;
 
     // Tạo 5 điểm chạy ngẫu nhiên khắp màn hình trong 2 giây rồi về đích ở giữa
     const minX = 12;
-    const maxX = Math.max(24, finaleRect.width - charW - 12);
+    const maxX = Math.max(24, stageW - charW - 12);
     const minY = 90;
-    const maxY = Math.max(140, finaleRect.height - charH - 70);
+    const maxY = Math.max(140, stageH - charH - 70);
 
     const waypoints = [{ x: startLeft, y: startTop }];
     for (let k = 0; k < 4; k++) {
@@ -521,8 +529,7 @@ chibiChars.forEach((charEl) => {
     const clonedFigure = charEl.querySelector(".chibi-figure").cloneNode(true);
     runnerFigureMount.innerHTML = "";
     runnerFigureMount.appendChild(clonedFigure);
-activeChibiRunner.style.left = startLeft + "px";
-    activeChibiRunner.style.top = startTop + "px";
+    setRunnerPosition(startLeft, startTop);
     activeChibiRunner.classList.remove("fade-into-mist");
     activeChibiRunner.classList.add("active", "is-running");
 
@@ -578,8 +585,7 @@ activeChibiRunner.style.left = startLeft + "px";
       const curX = p0.x + (p1.x - p0.x) * smoothT;
       const curY = p0.y + (p1.y - p0.y) * smoothT + (progress < 1 ? arcY : 0);
 
-      activeChibiRunner.style.left = curX + "px";
-      activeChibiRunner.style.top = curY + "px";
+      setRunnerPosition(curX, curY);
 
       const vx = curX - prevX;
       if (progress < 0.97) {
@@ -602,8 +608,7 @@ activeChibiRunner.style.left = startLeft + "px";
         runnerAnimFrame = requestAnimationFrame(stepCharacterRun);
       } else {
         runnerAnimFrame = null;
-        activeChibiRunner.style.left = centerLeft + "px";
-        activeChibiRunner.style.top = centerTop + "px";
+        setRunnerPosition(centerLeft, centerTop);
         activeChibiRunner.classList.remove("is-running");
         clonedFigure.style.transform = "scaleX(1) scale(1.15)";
 
