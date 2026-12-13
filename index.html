@@ -1295,6 +1295,16 @@ body {
   display: flex;
 }
 
+/* Toạ độ chạy dùng translate3d để không bị đứng yên trên trình duyệt điện thoại. */
+.active-chibi-runner {
+  left: 0;
+  top: 0;
+  transform: translate3d(var(--runner-x, -140px), var(--runner-y, -140px), 0);
+  transition: opacity 0.5s ease;
+  will-change: transform, opacity;
+}
+.chibi-char { touch-action: manipulation; }
+
 .active-chibi-runner.is-running .chibi-figure {
   animation: chibiBodySprint 0.18s ease-in-out infinite alternate;
 }
@@ -1487,7 +1497,7 @@ body {
 }
 
 .active-chibi-runner.fade-into-mist {
-  transition: opacity 0.5s ease, transform 0.5s ease;
+  transition: opacity 0.5s ease;
   opacity: 0 !important;
 }
 
