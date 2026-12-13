@@ -1,5 +1,5 @@
 // Mật khẩu đúng theo yêu cầu
-const CORRECT_PASSWORD = "19091610060811041309";
+const CORRECT_PASSWORD = "";
 const magazine = document.getElementById("magazine");
 
 // Lấy các thẻ HTML để điều khiển
